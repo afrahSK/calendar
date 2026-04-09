@@ -1,0 +1,298 @@
+
+.calendar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #EAEFEF;
+    min-height: 100vh;
+    width: 100vw;
+    padding: 1rem 0;
+    box-sizing: border-box;
+}
+
+
+.binds {
+    height: 2rem;
+    width: min(30vw, 420px);
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    justify-content: space-between;
+}
+
+@media (max-width: 768px) {
+    .binds { width: min(90vw, 420px); }
+}
+
+.wire_set {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    z-index: 5;
+}
+.wires {
+    display: flex;
+    flex-direction: row;
+    gap: 0.1rem;
+}
+.set {
+    height: 1rem;
+    width: 0.12rem;
+    background-color: black;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+.box_set {
+    background-color: white;
+    width: min(30vw, 420px);
+    height: 0.3rem;
+    display: flex;
+    flex-direction: row;
+    gap: 0.47rem;
+    justify-content: space-between;
+    z-index: 8;
+}
+
+@media (max-width: 768px) {
+    .box_set { width: min(90vw, 420px); }
+}
+
+.box {
+    height: 0.3rem;
+    width: 0.4rem;
+    box-shadow: inset 1px 2px 4px;
+}
+
+.mockup {
+    width: min(30vw, 420px);
+    aspect-ratio: 3 / 4;
+    background-color: white;
+    box-shadow: 0px 7px 40px 30px #BFC9D1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 85vh;
+}
+
+@media (max-width: 768px) {
+    .mockup { width: min(90vw, 420px); }
+}
+
+
+.image-div {
+    width: 100%;
+    height: 50%;
+    flex-shrink: 0;
+}
+.cal-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+.mid-content {
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    transform: translateY(-50%);
+    z-index: 10;
+}
+.month-div {
+    background-color: rgb(18, 144, 247);
+    height: clamp(2.2rem, 4vw, 3rem);
+    width: clamp(6rem, 12vw, 10rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    border-top-left-radius: 3rem;
+    border-bottom-right-radius: 3rem;
+    color: white;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    text-transform: uppercase;
+}
+.month-div p {
+    font-size: clamp(0.75rem, 2vw, 1.4rem);
+    margin: 0;
+    letter-spacing: 0.02cm;
+}
+.month-div span {
+    font-weight: 600;
+    font-size: clamp(0.5rem, 1.4vw, 1rem);
+    letter-spacing: 0.1cm;
+}
+
+
+.cal-main {
+    display: flex;
+    flex-direction: row;
+    height: 50%;
+    flex: 1;
+    background-color: white;
+    overflow: hidden;
+}
+
+
+.cal-notes {
+    background-color: white;
+    height: 100%;
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-right: 1px solid #eee;
+}
+
+.date-msg {
+    font-size: clamp(0.5rem, 1.2vw, 0.75rem);
+    color: rgb(16, 134, 207);
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    padding-left: 0.6rem;
+}
+
+.tabs {
+    display: flex;
+    justify-content: space-around;
+    margin-top: clamp(0.5rem, 2vw, 2rem);
+    margin-left: 0.2rem;
+    margin-right: 0.2rem;
+    gap: 0.2rem;
+}
+.tabs button {
+    flex: 1;
+    border: none;
+    cursor: pointer;
+    font-size: clamp(0.4rem, 0.9vw, 0.55rem);
+    background: white;
+    text-transform: uppercase;
+    font-weight: bold;
+    padding: 0.3rem 0.2rem;
+    white-space: nowrap;
+}
+.tabs button:hover { color: rgb(16, 134, 207); }
+
+textarea {
+    flex: 1;
+    resize: none;
+    padding: 0.4rem;
+    margin-left: 0.4rem;
+    margin-bottom: 0.5rem;
+    font-size: clamp(0.45rem, 1vw, 0.7rem);
+    border: 1px solid #eee;
+    outline: none;
+}
+
+
+.cal-dates {
+    background-color: white;
+    height: 100%;
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+
+.cal-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(0.2rem, 1vw, 0.5rem) 0.5rem 0;
+    flex-shrink: 0;
+}
+.nav-btn {
+    background: none;
+    border: none;
+    font-size: clamp(0.8rem, 2vw, 1.4rem);
+    color: rgb(18, 144, 247);
+    cursor: pointer;
+    line-height: 1;
+    padding: 0 0.2rem;
+}
+.nav-btn:hover { color: #0a6cc7; }
+.nav-label {
+    font-size: clamp(0.45rem, 1vw, 0.65rem);
+    font-weight: 700;
+    color: #333;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+
+.day-labels {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    padding: 0.2rem 2px 0;
+    flex-shrink: 0;
+}
+.day-label {
+    text-align: center;
+    font-size: clamp(0.4rem, 0.9vw, 0.6rem);
+    font-weight: 700;
+    color: #555;
+    margin-top: 1rem;
+    letter-spacing: 0.03em;
+}
+.day-label.weekend { color: rgb(18, 144, 247); }
+
+
+.dates-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    padding: 0 2px 2px;
+    flex: 1;
+    align-content: start;
+}
+.date-cell {
+    text-align: center;
+    padding: clamp(2px, 0.8vw, 6px) 1px;
+    font-size: clamp(0.45rem, 1.1vw, 0.75rem);
+    font-weight: 600;
+    color: #222;
+    cursor: pointer;
+    border-radius: 4px;
+    position: relative;
+    line-height: 1.3;
+}
+.date-cell:hover { background: #e8f3fe; }
+.date-cell.overflow { color: #bbb; font-weight: 400; cursor: default; }
+.date-cell.overflow:hover { background: none; }
+.date-cell.weekend { color: rgb(18, 144, 247); }
+.date-cell.today {
+    background: rgb(18, 144, 247);
+    color: white;
+    border-radius: 50%;
+}
+.date-cell.has-note::after {
+    content: '';
+    position: absolute;
+    bottom: 1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgb(18, 144, 247);
+}
+.date-cell.today.has-note::after { background: white; }
+
+
+@media (max-width: 480px) {
+    .calendar { padding: 0.5rem 0; }
+    .month-div {
+        height: clamp(2rem, 10vw, 3rem);
+        width: clamp(5.5rem, 28vw, 9rem);
+    }
+    .tabs button { font-size: clamp(0.38rem, 2.2vw, 0.55rem); }
+    .day-label { font-size: clamp(0.38rem, 2vw, 0.6rem); }
+    .date-cell { font-size: clamp(0.42rem, 2.2vw, 0.75rem); }
+    .nav-label { font-size: clamp(0.4rem, 2vw, 0.65rem); }
+}
